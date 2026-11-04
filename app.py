@@ -271,6 +271,9 @@ def kc_report():
         if os.path.exists(path):
             with open(path, "rb") as f:
                 col.download_button(label, f.read(), file_name=fname, mime="application/pdf", width="stretch")
+        else:  # browser (GitHub Pages) version does not load the PDFs; link to them on GitHub instead
+            col.link_button(label, f"https://github.com/A0966411725-png/HW2-Multiple-Linear-regression/blob/main/{fname}",
+                            width="stretch")
     c3.link_button("🔗 GitHub 原始碼", "https://github.com/A0966411725-png/HW2-Multiple-Linear-regression",
                    width="stretch")
 

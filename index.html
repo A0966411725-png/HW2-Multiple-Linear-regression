@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- GitHub Pages version of the HW2 website: app.py runs in the visitor's browser with stlite (Streamlit on Pyodide),
+     so there is no server that can sleep or break. The first visit downloads Python (~30–60 s); later visits are cached. -->
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>HW2 多元線性回歸</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.0/build/stlite.css" />
+  <style>
+    #loading { font-family: system-ui, sans-serif; text-align: center; margin-top: 30vh; color: #444; }
+  </style>
+</head>
+<body>
+  <div id="root"><p id="loading">網站載入中：第一次打開要下載 Python，約 30 秒～1 分鐘，請稍候…</p></div>
+  <script type="module">
+    import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.0/build/stlite.js";
+
+    const files = [
+      "app.py", "generic_mlr.py", "predict.py", "kc_house_data.csv", "report.html",
+      "model/house_price_mlr.pkl.gz", "data/50_Startups.csv",
+      "results/metrics.json", "results/selection_methods.csv", "results/selection_k_sweep.csv",
+      "results/forward_stepwise.csv", "results/model_comparison.csv", "results/influence_sensitivity.csv",
+      "results/pi_calibration.csv",
+      "figures/04_feature_selection.png", "figures/07_mlr_zip_prediction_interval.png",
+      "figures/12_forward_stepwise.png", "figures/14_residual_map.png", "figures/17_train_test_curves.png",
+      "figures/20_influence.png",
+    ];
+    mount(
+      {
+        requirements: ["pandas", "numpy", "scipy", "scikit-learn", "statsmodels", "altair"],
+        entrypoint: "app.py",
+        files: Object.fromEntries(files.map((f) => [f, { url: "./" + f }])),
+        streamlitConfig: { "client.toolbarMode": "viewer" },
+      },
+      document.getElementById("root"),
+    );
+  </script>
+</body>
+</html>
