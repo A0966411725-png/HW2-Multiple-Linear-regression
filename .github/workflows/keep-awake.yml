@@ -1,7 +1,7 @@
 name: Keep Streamlit app awake
 on:
   schedule:
-    - cron: '17 */4 * * *'   # every 4 hours (Streamlit Community Cloud sleeps after ~12 h without visits)
+    - cron: '17 */2 * * *'   # every 2 hours: GitHub often delays scheduled runs by hours; the app sleeps after ~12 h
   workflow_dispatch:
   push:
     paths: ['.github/workflows/keep-awake.yml', '.github/scripts/keep_awake.py']
@@ -10,7 +10,7 @@ permissions:
 jobs:
   visit:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
