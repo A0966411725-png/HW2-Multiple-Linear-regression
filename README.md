@@ -1,6 +1,6 @@
-[開啟 HW2 多元線性回歸網站（GitHub Pages）](https://a0966411725-png.github.io/HW2-Multiple-Linear-regression/)｜[Streamlit Cloud 版](https://hw2-mlr-yenkai.streamlit.app/)
+[開啟 HW2 多元線性回歸網站](https://hw2-mlr-yenkai.streamlit.app/)
 
-GitHub Pages 版用 stlite 讓同一份 `app.py` 直接在瀏覽器裡執行，沒有伺服器，所以不會休眠或當機。第一次打開要下載 Python，大約 30 秒到 1 分鐘，之後會快很多。
+備用網址：[GitHub Pages 版](https://a0966411725-png.github.io/HW2-Multiple-Linear-regression/)（用 stlite 讓同一份 `app.py` 直接在瀏覽器裡執行，第一次打開要下載 Python，約 30 秒到 1 分鐘）
 
 ![King County 房價估算網站](website.png)
 
@@ -10,8 +10,8 @@ GitHub Pages 版用 stlite 讓同一份 `app.py` 直接在瀏覽器裡執行，�
 - **下拉選單切換 Problem**（加分 1）：① King County 房價（本作業主模型 M4）、② 50 Startups 利潤、③ 自行輸入資料集。
 - **Problem ① 五個分頁**：🏠 估價（預測價、95% PI/CI、逐項解釋）｜📊 資料探索（價格分佈、任選特徵散佈圖、相關係數熱圖）｜🧪 特徵選擇（各方法比較、五種方法 × k、Forward 路徑）｜📈 模型評估（10 個模型比較、五大假設、離群值與影響點、預測區間校準、殘差地圖、overfit 曲線）｜📄 報告與 AI 輔助（CRISP-DM 總結、NotebookLM 摘要、報告與對話 PDF 下載）。
 - **任意輸入 Dataset**（加分 2）：貼上 CSV 網址（例如 [50_Startups.csv](https://raw.githubusercontent.com/Avik-Jain/100-Days-Of-ML-Code/master/datasets/50_Startups.csv)）或上傳檔案，選擇目標欄位後自動完成 CRISP-DM：資料理解（相關係數）→ 缺值處理與 one-hot 編碼 → 特徵選擇（SelectKBest / RFE / Sequential FS / Lasso / permutation importance，只用訓練資料，並自動比較所有方法）→ 多元線性回歸 → MAE、MSE、RMSE、R²、Adjusted R² → 含 95% 預測區間的預測圖、殘差圖、五大假設檢查 → 預測新樣本、下載預測結果 CSV。
-- 兩個網址：GitHub Pages 版（`index.html`，stlite）沒有伺服器，不會休眠；Streamlit Cloud 版由 GitHub Actions 每 2 小時用瀏覽器造訪一次（`.github/workflows/keep-awake.yml`），避免 12 小時沒人造訪就休眠。
-- 直接連結：[① 房價](https://a0966411725-png.github.io/HW2-Multiple-Linear-regression/?problem=1)｜[② 50 Startups](https://a0966411725-png.github.io/HW2-Multiple-Linear-regression/?problem=2)｜[③ 自行輸入](https://a0966411725-png.github.io/HW2-Multiple-Linear-regression/?problem=3)
+- 不會休眠：GitHub Actions 每 2 小時用瀏覽器造訪網站一次（`.github/workflows/keep-awake.yml`），Streamlit Cloud 免費方案 12 小時沒人造訪才會休眠。
+- 直接連結：[① 房價](https://hw2-mlr-yenkai.streamlit.app/?problem=1)｜[② 50 Startups](https://hw2-mlr-yenkai.streamlit.app/?problem=2)｜[③ 自行輸入](https://hw2-mlr-yenkai.streamlit.app/?problem=3)
 
 | 📊 資料探索 | 🧪 特徵選擇 |
 |---|---|
@@ -33,7 +33,7 @@ pip install -r requirements.txt
 python 7115064191_hw2.py      # full CRISP-DM pipeline → figures/, results/, model/  (Mac: python3, 1–2 min)
 python predict.py --sqft_living 2000 --grade 8 --zipcode 98052 --lat 47.68
 python predict.py --explain    # why the model predicts this price
-streamlit run app.py           # the website (online: https://a0966411725-png.github.io/HW2-Multiple-Linear-regression/)
+streamlit run app.py           # the website (also online: https://hw2-mlr-yenkai.streamlit.app/)
 ```
 Run on macOS and Windows with identical results (latest version, with Optuna, verified on Windows). On Windows with Smart App Control, the newest pandas / scikit-learn DLLs may be blocked; use a venv with `pandas==2.2.3 scikit-learn==1.5.2`.
 
